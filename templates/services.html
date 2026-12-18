@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Услуги и цены | Ателье Багира{% endblock %}
+
+{% block content %}
+    <h1>Услуги и цены</h1>
+    <p>Актуальные цены ателье.</p>
+
+    <table class="price-table">
+        <thead>
+            <tr>
+                <th>№</th>
+                <th>Категория</th>
+                <th>Услуга</th>
+                <th>Цена</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for service in services %}
+                <tr>
+                    <td>{{ service.id }}</td>
+                    <td>{{ service.category }}</td>
+                    <td>{{ service.name }}</td>
+                    <td class="price-cell">{% if service.is_from_price %}от {% endif %}{{ service.price }} руб.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

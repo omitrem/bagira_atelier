@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Частые вопросы | Ателье Багира{% endblock %}
+
+{% block content %}
+    <h1>Частые вопросы</h1>
+    <p>Ответы на основные вопросы о сроках, записи и подготовке одежды.</p>
+
+    <div class="faq-list">
+        {% for item in faq_items %}
+            <details class="faq-item">
+                <summary>{{ item.question }}</summary>
+                <p>{{ item.answer }}</p>
+            </details>
+        {% endfor %}
+    </div>
+
+    <p class="faq-footer">Если у вас остались вопросы, вы можете посмотреть <a href="/services">услуги и прайс</a> или заглянуть в <a href="/contacts">контакты</a>.</p>
+{% endblock %}

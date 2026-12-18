@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Контакты | Ателье Багира{% endblock %}
+
+{% block content %}
+    <h1>Контакты</h1>
+    <p>Будем рады видеть вас в ателье по ремонту и пошиву одежды «Багира».</p>
+
+    <div class="contacts-block">
+        <h2>Адрес и связь</h2>
+        <p><strong>Адрес:</strong> {{ contacts.address }}</p>
+        <p><strong>Телефон:</strong> {{ contacts.phone }}</p>
+
+        <h2>График работы</h2>
+        <div class="today-status">
+            <p>{{ work_status.today }}</p>
+            <p>{{ work_status.tomorrow }}</p>
+        </div>
+        <ul class="contacts-hours">
+            {% for line in contacts.hours %}
+                <li>{{ line }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}

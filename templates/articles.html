@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Статьи | Ателье Багира{% endblock %}
+
+{% block content %}
+    <h1>Статьи</h1>
+    <p>Полезные советы по уходу за одеждой и ремонту.</p>
+
+    <div class="articles-list">
+        {% for article in articles %}
+            <div class="article-item">
+                <a href="/articles/{{ article.id }}">{{ article.title }}</a>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

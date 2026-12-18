@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru" data-bs-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Ателье Багира{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}?v=4">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3 py-3">
+            <a class="brand" href="/">Ателье Багира</a>
+            <nav class="nav gap-2">
+                <a class="btn-outline theme-inverse btn-sm rounded-0" href="/" role="button">Главная</a>
+                <a class="btn-outline theme-inverse btn-sm rounded-0" href="/services" role="button">Услуги и цены</a>
+                <a class="btn-outline theme-inverse btn-sm rounded-0" href="/faq" role="button">FAQ</a>
+                <a class="btn-outline theme-inverse btn-sm rounded-0" href="/articles" role="button">Статьи</a>
+                <a class="btn-outline theme-inverse btn-sm rounded-0" href="/contacts" role="button">Контакты</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container page">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <div class="container">
+            <p>Ателье Багира. Краснокамск, проспект Маяковского, 20, цокольный этаж.</p>
+        </div>
+    </footer>
+</body>
+</html>
